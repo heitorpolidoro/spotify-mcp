@@ -1,0 +1,17 @@
+{
+  "name": "spotify",
+  "version": "0.1.0",
+  "description": "Spotify integration for Gemini CLI",
+  "contextFileName": "SPOTIFY.md",
+  "mcpServers": {
+    "spotify": {
+      "command": "${extensionPath}/.venv/bin/python",
+      "args": [
+        "${extensionPath}/src/spotify_mcp/server.py"
+      ],
+      "env": {
+        "PYTHONUNBUFFERED": "1"
+      }
+    }
+  }
+}
