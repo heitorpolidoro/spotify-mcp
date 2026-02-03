@@ -23,6 +23,8 @@ The following tools are available for controlling Spotify. **ALWAYS** use these 
 *   `update_playlist(playlist_id, name=None, description=None, public=None)`: Updates a playlist's details. Use this to rename playlists.
 *   `search_spotify(query, type="track", limit=5)`: Searches Spotify. **Use this tool to find URIs** for songs, albums, or artists when the user provides a name (e.g., "Play Bohemian Rhapsody").
 *   `transfer_playback(device_id)`: Moves the music to a specific device.
+*   `unfollow_playlist(playlist_id)`: Removes a playlist from the user library (deletes if owner, unfollows if not).
+*   `remove_track_from_playlist(playlist_id, track_uri)`: Removes a specific track from a playlist.
 
 ## Common User Intents & Actions
 
@@ -46,9 +48,16 @@ The following tools are available for controlling Spotify. **ALWAYS** use these 
 *   **"Add this song to [Playlist Name]"**: 
     1. Call `list_my_playlists()` to find the ID for "[Playlist Name]".
     2. Call `add_track_to_playlist(playlist_id=FOUND_ID)`.
+*   **"Remove [Song Name] from [Playlist Name]"**:
+    1. Call `list_my_playlists()` to find the Playlist ID.
+    2. Call `get_playlist_tracks(playlist_id=FOUND_ID)` to find the Track URI for "[Song Name]".
+    3. Call `remove_track_from_playlist(playlist_id=FOUND_ID, track_uri=FOUND_URI)`.
+*   **"Delete playlist [Playlist Name]"**:
+    1. Call `list_my_playlists()` to find the ID for "[Playlist Name]".
+    2. Call `unfollow_playlist(playlist_id=FOUND_ID)`.
 
 ## Important Notes
 
 1.  **Authentication**: The server handles OAuth automatically. If a tool fails with an auth error, it might print a URL to the logs, but generally, it relies on a cached token.
 2.  **Active Device**: Spotify requires an active device (open app on phone/desktop) to accept commands. If `play_music` fails with "No active device", ask the user to open Spotify on a device and try again.
-3.  **Shell Commands**: DO NOT suggest or execute `curl` commands to the Spotify API. Use the provided Python tools exclusively.
+3.  **Shell Commands**: DO NOT suggest or execute `curl` commands to the Spotify API. Use the provided tools exclusively.

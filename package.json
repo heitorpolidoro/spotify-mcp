@@ -1,0 +1,24 @@
+{
+  "name": "spotify-mcp",
+  "version": "1.0.0",
+  "description": "Spotify MCP server integration for Gemini CLI",
+  "main": "build/index.js",
+  "type": "module",
+  "scripts": {
+    "build": "rimraf build && tsc",
+    "start": "node build/index.js",
+    "watch": "tsc -w"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.1",
+    "dotenv": "^16.4.7",
+    "spotify-web-api-node": "^5.0.2",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/spotify-web-api-node": "^5.0.11",
+    "rimraf": "^5.0.5",
+    "typescript": "^5.3.3"
+  }
+}
